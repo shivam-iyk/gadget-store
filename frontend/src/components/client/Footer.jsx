@@ -7,8 +7,9 @@ import { faInstagram, faTwitter, faLinkedin, faGithub } from "@fortawesome/free-
 import { faCopyright } from "@fortawesome/free-regular-svg-icons";
 
 const Footer = (props) => {
-  const { setProgress, toast } = props;
   const host = import.meta.env.VITE_HOST;
+  const socials = import.meta.env.VITE_SOCIALS;
+  const { setProgress, toast } = props;
   const [sub, setSub] = useState({ email: "" });
   const [subBtn, setSubBtn] = useState(false);
   const subscribe = (e) => {
@@ -93,7 +94,7 @@ const Footer = (props) => {
         <ul className="footer-list no">
           <li className="footer-nav">
             <Link
-              to="https://instagram.com/sethshivam11"
+              to="https://instagram.com/"
               rel="noreferrer"
               target="_blank"
             >
@@ -103,7 +104,7 @@ const Footer = (props) => {
           </li>
           <li className="footer-nav">
             <Link
-              to="https://github.com/sethshivam11"
+              to={socials?.github}
               rel="noreferrer"
               target="_blank"
             >
@@ -113,7 +114,7 @@ const Footer = (props) => {
           </li>
           <li className="footer-nav">
             <Link
-              to="https://www.linkedin.com/in/sethshivam11"
+              to={`https://www.linkedin.com/in/${socials?.linkedin}`}
               rel="noreferrer"
               target="_blank"
             >
@@ -123,7 +124,7 @@ const Footer = (props) => {
           </li>
           <li className="footer-nav">
             <Link
-              to="https://x.com/sethshivam11"
+              to={socials?.x}
               rel="noreferrer"
               target="_blank"
             >
@@ -137,7 +138,7 @@ const Footer = (props) => {
             <FontAwesomeIcon icon={faCopyright} />
             &nbsp;All Rights Reserved. Developer:&nbsp;
             <a
-              href="https://sethshivam11.vercel.app"
+              href={socials?.portfolio}
               target="_blank"
               rel="noreferrer"
             >
