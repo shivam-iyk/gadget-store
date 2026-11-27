@@ -26,61 +26,10 @@ const Accounts = lazy(() => import("./components/user/Accounts"));
 const OrderSuccess = lazy(() => import("./components/user/OrderSuccess"));
 
 const App = () => {
-  const backendUrl = import.meta.env.VITE_HOST;
   const [progress, setProgress] = useState(0);
   const [query, setQuery] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [serviceAvailable, setServiceAvailable] = useState(false);
 
-  useEffect(() => {
-    const SERVER_HEALTH_KEY = "serviceAvailable";
-    const SERVER_HEALTH_EXPIRY = 15 * 60 * 1000;
-
-    const isBackendHealthy = () => {
-      const item = localStorage.getItem(SERVER_HEALTH_KEY);
-      if (!item) return false;
-
-      const data = JSON.parse(item);
-      if (Date.now() > data.expiry) {
-        localStorage.removeItem(SERVER_HEALTH_KEY);
-        return false;
-      }
-
-      return data.healthy;
-    };
-
-    const checkBackendHealth = async () => {
-      setLoading(true);
-      if (isBackendHealthy()) {
-        setServiceAvailable(true);
-        setLoading(false);
-        return;
-      }
-
-      try {
-        const res = await fetch(`${backendUrl}/health`);
-
-        if (res.ok) {
-          setServiceAvailable(true);
-          localStorage.setItem(
-            SERVER_HEALTH_KEY,
-            JSON.stringify({
-              healthy: true,
-              expiry: Date.now() + SERVER_HEALTH_EXPIRY,
-            })
-          );
-        }
-      } catch (err) {
-        console.log(err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    checkBackendHealth();
-  }, []);
-
-  return serviceAvailable ? (
+  return (
     <div style={{ maxWidth: "1600px", margin: "0 auto", position: "relative" }}>
       <LoadingBar color="red" progress={progress} height={"3px"} />
       <Toaster position="bottom-center" />
@@ -240,24 +189,6 @@ const App = () => {
         </Routes>
       </Suspense>
     </div>
-  ) : loading ? (
-    <div className="center-loader">
-      <TailSpin
-        height="80"
-        width="80"
-        color="red"
-        ariaLabel="tail-spin-loading"
-        radius="1"
-        visible={true}
-      />
-      <h3>Loading...</h3>
-    </div>
-  ) : (
-    <div className="service-unavailable">
-      <h1>Service Unavailable</h1>
-      <p>We are working hard to get back to normal.</p>
-      <img src="/error-image.avif" alt="Error image" draggable={false} />
-    </div>
-  );
+  )
 };
 export default App;
